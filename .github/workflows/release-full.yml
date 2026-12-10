@@ -15,7 +15,7 @@ jobs:
       - uses: coursier/setup-action@v3.1.0
         with:
           apps: sbt
-          jvm: 'adoptium:1.17.0.7'
+          jvm: 'temurin:17'
       - run: sbt ci-release
         env:
           JAVA_DEBUG_VERSION: ${{ inputs.java-debug-version }}
