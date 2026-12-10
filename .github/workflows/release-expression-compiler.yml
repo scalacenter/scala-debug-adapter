@@ -19,7 +19,7 @@ jobs:
         submodules: true
     - uses: coursier/setup-action@v3.1.0
       with:
-        jvm: 'temurin:1.17.0.3'
+        jvm: 'temurin:17'
         apps: sbt
     - name: Unit tests
       run: sbt test
@@ -39,7 +39,7 @@ jobs:
       - uses: coursier/setup-action@v3.1.0
         with:
           apps: sbt
-          jvm: 'adopt:1.8.0-292'
+          jvm: 'temurin:8'
       - name: setup GPG secret key
         run: echo ${{ secrets.PGP_SECRET }} | base64 --decode | gpg --batch --import
       - name: publish task
