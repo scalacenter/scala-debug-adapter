@@ -124,8 +124,8 @@ lazy val tests = projectMatrix
     name := "scala-debug-adapter-test",
     libraryDependencies ++= Seq(
       Dependencies.munit,
-      Dependencies.coursier.cross(CrossVersion.for3Use2_13),
-      Dependencies.coursierJvm.cross(CrossVersion.for3Use2_13)
+      Dependencies.coursier(scalaVersion.value),
+      Dependencies.coursierJvm(scalaVersion.value)
     ),
     scalacOptionsSettings,
     PgpKeys.publishSigned := {},

@@ -53,10 +53,8 @@ object TestingResolver extends DebugToolsResolver {
       .withMainArtifacts()
       .mapResolutionParams { params =>
         val exclusions = options.exclusions.map { case (org, mod) => (Organization(org), ModuleName(mod)) }.toSet
-        params
-          .withKeepOptionalDependencies(options.keepOptional)
-          // .withKeepProvidedDependencies(options.keepProvided)
-          .withExclusions(exclusions)
+        CoursierCompat.configure(params, options.keepOptional, exclusions)
+        // .withKeepProvidedDependencies(options.keepProvided)
       }
       .run()
       .groupBy(getArtifactId)
