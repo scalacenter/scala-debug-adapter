@@ -11,7 +11,9 @@ object Dependencies {
   // Scala version used by sbt 2, for the sbt 2.x cross-build of the sbt plugin
   val scalaSbt2 = "3.8.4"
   val asmVersion = "9.11.1"
-  val coursierVersion = "2.1.24"
+  val coursierVersion = "2.1.27"
+  // last coursier release with Scala 2.12
+  val coursierVersion212 = "2.1.24"
 
   def isScala212(version: String): Boolean = version.startsWith("2.12")
   def isScala213(version: String): Boolean = version.startsWith("2.13")
@@ -40,10 +42,15 @@ object Dependencies {
   val scalaParallelCollection = "org.scala-lang.modules" %% "scala-parallel-collections" % "1.3.0"
   val scalaCollectionCompat = "org.scala-lang.modules" %% "scala-collection-compat" % "2.14.0"
   val sbtTestAgent = "org.scala-sbt" % "test-agent" % "1.13.2"
-  val scalaMeta = ("org.scalameta" %% "parsers" % "4.17.4").cross(CrossVersion.for3Use2_13)
+  val scalaMeta = "org.scalameta" %% "parsers" % "4.17.4"
 
   // test dependencies
   val munit = "org.scalameta" %% "munit" % "1.3.6"
-  val coursier = "io.get-coursier" %% "coursier" % coursierVersion
-  val coursierJvm = "io.get-coursier" %% "coursier-jvm" % coursierVersion
+  def coursier(scalaVersion: String): ModuleID =
+    "io.get-coursier" %% "coursier" % coursierVersionFor(scalaVersion)
+  def coursierJvm(scalaVersion: String): ModuleID =
+    "io.get-coursier" %% "coursier-jvm" % coursierVersionFor(scalaVersion)
+
+  private def coursierVersionFor(scalaVersion: String): String =
+    if (isScala212(scalaVersion)) coursierVersion212 else coursierVersion
 }
