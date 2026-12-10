@@ -13,7 +13,7 @@ You need the following tools:
   - [VSCode](https://code.visualstudio.com/) with [Metals](https://marketplace.visualstudio.com/items?itemName=scalameta.metals) (recommended)
   - [IntelliJ IDEA Community Edition](https://www.jetbrains.com/idea/) with the [Scala plugin](https://plugins.jetbrains.com/plugin/1347-scala).
 
-To install Java and sbt we recommend using Coursier (the official Scala installer) and following these [instructions](https://docs.scala-lang.org/getting-started/).
+To install Java and sbt we recommend using Coursier (the official Scala installer) and following these [instructions](https://docs.scala-lang.org/getting-started/install-scala.html).
 
 ## Setting Up
 
