@@ -45,7 +45,7 @@ object Dependencies {
   val scalaMeta = "org.scalameta" %% "parsers" % "4.17.4"
 
   // test dependencies
-  val munit = "org.scalameta" %% "munit" % "1.3.6"
+  val munit = "org.scalameta" %% "munit" % "1.3.7"
   def coursier(scalaVersion: String): ModuleID =
     "io.get-coursier" %% "coursier" % coursierVersionFor(scalaVersion)
   def coursierJvm(scalaVersion: String): ModuleID =
